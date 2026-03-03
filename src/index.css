@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+#content::-webkit-scrollbar {
+    display: none;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
