@@ -14,28 +14,33 @@ export default function Notes() {
 
         setTask(copytask);
         localStorage.setItem("task", JSON.stringify(copytask));
-        console.log(task);
-        console.log(title);
 
         setDescription('');
         setHeading('');
+
     }
+    let removeall = () => {
+        let copytask = [...task];
+        copytask.splice(0, copytask.length);
+        setTask(copytask);
+        localStorage.clear();
+    }
+
     let remove = (idx) => {
         let copytask = [...task];
         copytask.splice(idx, 1);
         setTask(copytask);
         localStorage.setItem("task", JSON.stringify(copytask));
     }
-    const title = JSON.parse(localStorage.getItem("task")) || [];
 
     return (
 
-        <div className="bg-[#222] text-white w-screen h-[100vh] lg:flex">
+        <div className="bg-[#222] text-white w-screen  h-[100vh] lg:flex">
 
             {/* input window */}
 
-            <div className="flex flex-col w-1/2 mx-10  lg:my-10">
-                <h1 className="mt-3 mb-10 text-center font-medium text-4xl">Add Notes</h1>
+            <div className="flex flex-col sm:h-[50vh] lg:w-1/2 mx-10 sm:items-center lg:mt-7">
+                <h1 className="mt-3 mb-10 text-center font-medium text-4xl">Add Task</h1>
                 <form onSubmit={(e) => {
                     submithandle(e);
                 }}>
@@ -51,29 +56,45 @@ export default function Notes() {
 
             {/* output window */}
 
+
+
+
             <div className="lg:w-1/2 bg-gray-800 h-full overflow-auto lg:border-l-2">
-                <h1 className="text-center font-medium text-4xl mt-10" >Your Notes</h1>
-                <div className="flex flex-wrap mt-10 ml-9 mb-10" id="content">
+                <h1 className="text-center font-medium text-4xl mt-10" >Your Task's</h1>
+                <div className="flex flex-wrap mt-10 relative gap-5  mb-10 justify-center items-center" id="content">
                     {
 
-                        title.map((items, idx) => {
+                        task.map((items, idx) => {
 
                             if (items.heading == '') return;
                             else {
                                 return (
-                                    <div className="text-black relative pb-4 overflow-y-scroll break-words h-[200px] w-[200px] bg-[url('https://static.vecteezy.com/system/resources/thumbnails/010/793/873/small/a-lined-note-paper-covered-with-transparent-tape-on-a-yellow-background-with-a-white-checkered-pattern-free-png.png')] bg-cover shrink-0 rounded-3xl mt-3 ml-5" key={idx}>
-                                        <h1 className="  text-[#8d5a2b] pl-6 pr-4 pt-8 font-medium text-2xl">{items.heading}</h1>
-                                        <p className=" w-[180px] pl-6 pr-4 pb-4 pt-1 mt-0 border-black">{items.description}</p>
-                                        <button onClick={() => {
-                                            remove(idx);
-                                        }} className="pl-4 bg-amber-400 rounded-2xl w-fit text-center pr-4 pb-1  mt-2  absolute left-13 bottom-3 cursor-pointer ">Remove</button>
+                                    <div key={idx} className="h-[200px] w-[200px] bg-[url('https://static.vecteezy.com/system/resources/thumbnails/010/793/873/small/a-lined-note-paper-covered-with-transparent-tape-on-a-yellow-background-with-a-white-checkered-pattern-free-png.png')] bg-cover">
+                                        <div className="h-[80%] flex flex-col items-center">
+                                            <h1 className="mt-3 p-3 pb-0 text-black font-medium text-2xl break-all overflow-y-visible box-border overflow-x-clip">{items.heading}</h1>
+                                            <p className="p-4 pt-2 text-black mb-1 box-border break-word break-all overflow-y-auto">{items.description}</p>
+                                        </div>
+                                        <div className="flex justify-center h-[20%]">
+                                            <button onClick={(idx) => {
+                                                remove(idx);
+                                            }} className="bg-amber-500 px-2 text-[#222] font-medium rounded-xl cursor-pointer h-[80%]">Remove</button>
+                                        </div>
+
                                     </div>
                                 )
                             }
-
                         })
                     }
+
+
                 </div>
+                {
+                    task.length > 1 && (
+                        <div className="flex justify-center mb-2 h-10 w-full text-white">
+                            <button onClick={removeall} className="bg-red-400 rounded-2xl text-black font-medium p-2 cursor-pointer">Remove All</button>
+                        </div>
+                    )
+                }
             </div>
         </div>
 
